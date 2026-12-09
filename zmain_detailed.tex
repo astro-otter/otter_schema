@@ -149,6 +149,20 @@ For situations that are too nuanced or rare to store in their own keywords, ther
 
 A Boolean that defines whether the value is original from a reference (False), or if the value was computed using the database (True). The version of the database used to compute the values with {\tt computed == True} is stored in the {\tt version} element of the metadata.
 
+\subsubsection{\keyword{provenance}} \label{subsec:provenance}
+
+An optional list describing where individual keywords of an element came from in its {\tt reference}. It may be attached to any element that has a {\tt reference} (\property{photometry} datasets, \property{coordinate}, \property{distance}, \property{date\_reference}, \property{classification} values, \property{host}, and \subproperty{alias} entries). It is required for data added by the automated ingestion pipeline and optional for hand-curated data. Each entry in the list has the keywords:
+\begin{itemize}
+    \item \keyword{field}: The keyword of the element this entry describes, e.g. {\tt raw}, {\tt date}, or {\tt corr\_host} (str, required)
+    \item \keyword{status}: One of {\tt direct} (copied as-is from the reference), {\tt derived} (computed from values in the reference, e.g. days since discovery converted to MJD), or {\tt inferred} (interpreted from the text of the reference, e.g. that the photometry is host subtracted) (str, required)
+    \item \keyword{source}: Where in the reference the value came from, e.g. {\tt Table 2, column 4} (str, required)
+    \item \keyword{quote}: The verbatim text supporting the value (str, required if {\tt status == inferred})
+    \item \keyword{location}: The section, page, or line of the quote (str)
+    \item \keyword{method}: How a derived value was computed (str, required if {\tt status == derived})
+    \item \keyword{extractor}: Who or what produced the entry, e.g. a model name and pipeline version, or {\tt human:<curator>} (str)
+\end{itemize}
+When elements are merged, their {\tt provenance} lists are combined.
+
 \subsubsection{\keyword{uui}} \label{subsec:uui}
 
 A universally unique identifier (UUI) used to cross-reference different elements with each other. These can be created with the {\tt uuid} Python package and look like this: {\tt c2ee78a2-acc0-4c01-b878-543130587e9a}.
